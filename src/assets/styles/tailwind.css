@@ -192,7 +192,9 @@
 
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
+    min-width: 0;
   }
   .label {
     font-weight: 600;
@@ -211,6 +213,17 @@
     background: var(--f-input-bg);
     color: var(--f-ink);
     font-size: 1rem; /* ≥16px: no iOS zoom on focus */
+  }
+  /* iOS Safari sizes date inputs to their content and ignores width: 100%. */
+  .input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .input[type='date']::-webkit-date-and-time-value {
+    text-align: left;
   }
   .input:focus {
     border-color: var(--c-orange);

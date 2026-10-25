@@ -88,8 +88,8 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
                 <blockquote class="mt-4 flex-1">
                   <p>{rev.text}</p>
                 </blockquote>
-                <footer class="border-line mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t pt-4">
-                  <div class="min-w-[10rem] flex-1">
+                <footer class="border-line mt-5 flex items-end justify-between gap-4 border-t pt-4">
+                  <div class="min-w-0 flex-1">
                     <p class="font-semibold">{rev.name}</p>
                     {rev.detail && <p class="text-muted text-sm">{rev.detail}</p>}
                   </div>
@@ -127,12 +127,12 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
 }
 
 <style>
-  /* Phones: one swipeable row with the next card peeking in. md+: a grid. */
+  /* Phones: one swipeable row, one full-width card at a time. md+: a grid. */
   .reviews-row {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 85%;
-    gap: 1rem;
+    grid-auto-columns: 100%;
+    gap: 1.25rem; /* = side padding, so the next card starts just off-screen */
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
