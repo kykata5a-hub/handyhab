@@ -87,6 +87,7 @@
     "title": "What customers say",
     "intro": "Real reviews from people we have helped across Los Angeles.",
     "stars": "{n} out of 5 stars",
+    "goTo": "Show review {n}",
     "direct": "Sent to us directly",
     "summary": "{rating} · {count} reviews on {source}"
   },
@@ -237,7 +238,7 @@
           },
           {
             "b": "Information collected automatically.",
-            "p": "Our hosting provider automatically processes technical data needed to deliver the website and keep it secure, such as your IP address, browser type, the pages requested and the time of the request. We do not use analytics, advertising or tracking tools."
+            "p": "Our hosting provider automatically processes technical data needed to deliver the website and keep it secure, such as your IP address, browser type, the pages requested and the time of the request. We also use Google Analytics to understand how visitors use the website (pages viewed, approximate location, device and browser type). We do not use advertising tools and do not sell or share your information for advertising."
           },
           {
             "b": "Payments.",
@@ -336,7 +337,7 @@
         "h": "9. Cookies and Do Not Track",
         "items": [
           {
-            "p": "The website does not use cookies for tracking or advertising. Your browser stores only your language and theme (light or dark) choice on your device, and the \"Powered by Netlify\" badge from our hosting provider may remember whether it is open. None of this is sent to us or used to identify you. Because we do not track visitors, Do Not Track and Global Privacy Control signals do not change anything: no tracking happens either way."
+            "p": "The website uses Google Analytics cookies to count visits and see which pages are useful. Google processes this data under its own privacy policy (policies.google.com/privacy); we have turned off Google signals and ad personalization. Your browser also stores your language and theme (light or dark) choice on your device, and the \"Powered by Netlify\" badge from our hosting provider may remember whether it is open. We do not use advertising cookies. If your browser sends a Global Privacy Control signal, Google Analytics is not loaded. You can also block it with your browser settings or the Google Analytics opt-out add-on (tools.google.com/dlpage/gaoptout)."
           }
         ]
       },

@@ -121,6 +121,29 @@ const subset = lang === 'ru' ? 'cyrillic' : 'latin';
       })();
     </script>
 
+    {
+      import.meta.env.PROD && business.gaId && (
+        <script is:inline define:vars={{ gaId: business.gaId }}>
+          // Google Analytics 4. Skipped when the browser sends Global Privacy Control
+          // (California opt-out) and for bots. No Google signals / ad personalization.
+          (() => {
+            if (navigator.globalPrivacyControl === true) return;
+            if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              dataLayer.push(arguments);
+            };
+            gtag('js', new Date());
+            gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+            document.head.appendChild(s);
+          })();
+        </script>
+      )
+    }
+
     <slot name="head" />
   </head>
 

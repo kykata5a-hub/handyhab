@@ -424,8 +424,8 @@ const schema = [
   }
   @media (width >= 82rem) {
     .hero-img {
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 85%, transparent 100%) !important;
-      mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 85%, transparent 100%) !important;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%) !important;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%) !important;
     }
   }
   @media (width >= 48rem) {
@@ -444,8 +444,8 @@ const schema = [
       width: min(100%, 70rem);
       height: 100%;
       object-position: 50% 66%; /* keep the truck and trailer in the crop */
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 25%);
     }
     .hero-shade {
       background: linear-gradient(90deg, rgb(14 14 15 / 0.82) 0%, rgb(14 14 15 / 0.55) 32%, rgb(14 14 15 / 0) 58%);
@@ -590,20 +590,26 @@ const schema = [
       transform: translate(-20rem, -12rem) scale(0.9);
     }
   }
-  /* Orange bar fades into the page colour (light: off-white, dark: black) at the sides,
-     but only outside the content column, so the text always sits on solid orange. */
+  /* Orange bar: solid across the content column (its right edge lines up with the hero
+     photo's), then fades out into the page past it with a short linear fade like the photo's
+     edges, so the text always sits on solid orange. */
   .trust-bar {
-    /* Fade width: the side margin plus ~40 % more, so it reaches just into the
-       content column (orange stays ≥ ~80 % under the first/last item: text readable). */
-    --fade: calc(max(0px, 50% - 38rem) * 1.4);
-    background: linear-gradient(
+    --edge: max(0px, 50% - 38rem);
+    --fade: 17.5rem; /* = hero photo fade: 25 % of its 70rem */
+    background: var(--c-orange);
+    -webkit-mask-image: linear-gradient(
       90deg,
-      var(--c-bg) 0,
-      color-mix(in srgb, var(--c-bg) 45%, var(--c-orange)) calc(var(--fade) * 0.45),
-      var(--c-orange) var(--fade),
-      var(--c-orange) calc(100% - var(--fade)),
-      color-mix(in srgb, var(--c-bg) 45%, var(--c-orange)) calc(100% - var(--fade) * 0.45),
-      var(--c-bg) 100%
+      transparent calc(var(--edge) - var(--fade)),
+      #000 var(--edge),
+      #000 calc(100% - var(--edge)),
+      transparent calc(100% - var(--edge) + var(--fade))
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(var(--edge) - var(--fade)),
+      #000 var(--edge),
+      #000 calc(100% - var(--edge)),
+      transparent calc(100% - var(--edge) + var(--fade))
     );
   }
 </style>

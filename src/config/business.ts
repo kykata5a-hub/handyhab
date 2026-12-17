@@ -13,6 +13,8 @@ export const business = {
   // Same number as the phone line (confirmed by client).
   whatsapp: '12132648266',
   email: 'HandyHab.hauling@gmail.com',
+  // Google Analytics 4 measurement ID (loaded only in production builds).
+  gaId: 'G-4FE109KD9M',
 
   address: {
     locality: 'Los Angeles',

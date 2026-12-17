@@ -69,7 +69,7 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
           </ul>
         )}
         {reviews.length > 0 && (
-          <ul class="reviews-row mt-7 lg:mt-9">
+          <ul class="reviews-row mt-7 lg:mt-9" data-reviews-row>
             {reviews.map((rev) => (
               <li class="review-card">
                 <div
@@ -121,6 +121,17 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
             ))}
           </ul>
         )}
+        {reviews.length > 1 && (
+          <div class="reviews-dots" data-reviews-dots>
+            {reviews.map((_, i) => (
+              <button
+                type="button"
+                aria-label={r.goTo.replace('{n}', String(i + 1))}
+                aria-current={i === 0 ? 'true' : undefined}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
@@ -160,6 +171,39 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  /* Phones only: dots under the row show there are more cards to swipe to. */
+  .reviews-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+  @media (width >= 48rem) {
+    .reviews-dots {
+      display: none;
+    }
+  }
+  .reviews-dots button {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem; /* tap target; the dot itself is drawn by ::before */
+    cursor: pointer;
+  }
+  .reviews-dots button::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-line);
+    transition:
+      width 0.2s,
+      background-color 0.2s;
+  }
+  .reviews-dots button[aria-current='true']::before {
+    width: 1.5rem;
+    background: var(--c-orange);
+  }
   .review-card {
     display: flex;
     flex-direction: column;
@@ -171,3 +215,31 @@ const summaryText = (rating: number, count: number, source: ReviewSource) =>
     background: var(--color-bg);
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews-row]').forEach((row) => {
+    const dots = [...(row.parentElement?.querySelectorAll<HTMLButtonElement>('[data-reviews-dots] button') ?? [])];
+    if (dots.length === 0) return;
+    const cards = [...row.children] as HTMLElement[];
+
+    // Distance between card starts (card width + gap), the same for every card.
+    const stride = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const current = () => Math.round(row.scrollLeft / stride());
+    const mark = (i: number) =>
+      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+
+    let frame = 0;
+    row.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => mark(current()));
+      },
+      { passive: true }
+    );
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => row.scrollTo({ left: i * stride(), behavior: 'smooth' }))
+    );
+  });
+</script>

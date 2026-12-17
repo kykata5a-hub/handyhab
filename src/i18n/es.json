@@ -87,6 +87,7 @@
     "title": "Lo que dicen nuestros clientes",
     "intro": "Reseñas reales de personas a las que hemos ayudado en todo Los Ángeles.",
     "stars": "{n} de 5 estrellas",
+    "goTo": "Ver reseña {n}",
     "direct": "Enviada directamente",
     "summary": "{rating} · {count} reseñas en {source}"
   },
@@ -237,7 +238,7 @@
           },
           {
             "b": "Información recabada automáticamente.",
-            "p": "Nuestro proveedor de hosting procesa automáticamente los datos técnicos necesarios para mostrar el sitio y mantenerlo seguro, como su dirección IP, el tipo de navegador, las páginas solicitadas y la hora de la solicitud. No usamos herramientas de analítica, publicidad ni rastreo."
+            "p": "Nuestro proveedor de hosting procesa automáticamente los datos técnicos necesarios para mostrar el sitio y mantenerlo seguro, como su dirección IP, el tipo de navegador, las páginas solicitadas y la hora de la solicitud. También usamos Google Analytics para entender cómo se usa el sitio (páginas vistas, ubicación aproximada, tipo de dispositivo y navegador). No usamos herramientas de publicidad y no vendemos ni compartimos su información con fines publicitarios."
           },
           {
             "b": "Pagos.",
@@ -336,7 +337,7 @@
         "h": "9. Cookies y Do Not Track",
         "items": [
           {
-            "p": "El sitio no usa cookies de rastreo ni de publicidad. Su navegador guarda en su dispositivo solo el idioma y el tema (claro u oscuro) que eligió, y la insignia «Powered by Netlify» de nuestro proveedor de hosting puede recordar si está abierta. Nada de esto se nos envía ni se usa para identificarle. Como no rastreamos a los visitantes, las señales Do Not Track y Global Privacy Control no cambian nada: no hay rastreo en ningún caso."
+            "p": "El sitio usa cookies de Google Analytics para contar visitas y ver qué páginas son útiles. Google trata estos datos según su propia política de privacidad (policies.google.com/privacy); desactivamos Google signals y la personalización de anuncios. Su navegador también guarda en su dispositivo el idioma y el tema (claro u oscuro) que eligió, y la insignia «Powered by Netlify» de nuestro proveedor de hosting puede recordar si está abierta. No usamos cookies de publicidad. Si su navegador envía la señal Global Privacy Control, Google Analytics no se carga. También puede bloquearlo en la configuración de su navegador o con el complemento de inhabilitación de Google Analytics (tools.google.com/dlpage/gaoptout)."
           }
         ]
       },
